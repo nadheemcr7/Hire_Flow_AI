@@ -1,0 +1,5 @@
+# Api design
+
+All paths use /api/v1/ and trailing slashes. Milestone 1 exposes GET health/, GET session/ (user or null and CSRF cookie), POST register/, POST login/, POST logout/ and GET workspace/<role>/. Send the CSRF cookie value as X-CSRFToken on writes. Login takes {"username":"alex","password":"…"} and returns {"username":"alex","role":"candidate"}. Registration also takes role. Validation errors use HTTP 400, invalid login uses 401, and forbidden requests use 403.
+
+Planned routes: GET/PATCH profile/, GET/POST organizations/, jobs/, jobs/{id}/requirements/, resumes/{id}/versions/ (multipart), applications/ and applications/{id}/events/. POST applications/ takes job and resume_version IDs, checks ownership and vacancy state, then returns 201. POST jobs/{id}/matching-runs/ freezes inputs and returns 202 with the run ID. GET matching-runs/{id}/ and matching-runs/{id}/rankings/ expose progress and paginated scores. Restricted POST experiments/ starts a comparison. Scope querysets before lookup, paginate collections, validate allowed transitions and return 404 for inaccessible objects.

@@ -1,0 +1,10 @@
+:root { font: 16px/1.5 Inter,system-ui,sans-serif; color:#19342e; background:#f1f5f2 }
+body { margin:0 }
+header { padding:1.25rem 6vw; background:#123d32; color:white; font-size:1.35rem; font-weight:700 }
+main { max-width:25rem; margin:clamp(2rem,8vh,6rem) auto; background:white; padding:clamp(1.5rem,5vw,3rem); border:1px solid #cfddd4; border-radius:1rem }
+h1 { font-size:2rem; line-height:1.15; text-transform:capitalize }
+label { display:grid; gap:.3rem; margin:1rem 0 }
+input,select,button { font:inherit; padding:.65rem .85rem; border-radius:.4rem; border:1px solid #72867c }
+button { background:#14503c; color:white; cursor:pointer }
+.link { display:block; margin-top:1rem; background:white; border:0; padding:0; color:#14503c; text-decoration:underline }
+[role=alert] { color:#8d2424 }

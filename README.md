@@ -4,7 +4,7 @@ HireFlow AI is a final-year B.Tech Computer Science project for explainable resu
 
 ## Project status
 
-The project is at the planning and zeroth-review stage. The application, matching engine, and evaluation are planned work. Setup and run instructions will be added with the first working milestone.
+Milestone 1 provides registration, session authentication, role-specific workspaces and Django administration. Matching and evaluation follow the recruitment workflows in later milestones.
 
 ## Research plan
 
@@ -19,8 +19,35 @@ The base paper is *AI-driven semantic similarity-based job matching framework fo
 
 React, TypeScript, and Vite for the frontend. Django REST Framework and PostgreSQL for the backend. Redis and Celery are planned for background processing. The baseline will use scikit-learn.
 
+## Local development on macOS
+
+Use Python 3.12, Node 20.19 or later and npm. From the repository root:
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/pip install -r backend/requirements.lock
+npm ci --prefix frontend
+```
+
+Keep the shared configuration in the root `.env`. On a new checkout, copy `.env.example` to `.env` and supply a random Django secret and the URL-encoded database password locally. Use the Supabase session pooler on port 5432 with SSL required. Django uses the dedicated `hireflow` schema. On a new database, inspect the schemas and create that application schema before reviewing and applying migrations. The current development database is already migrated.
+
+```sh
+.venv/bin/python backend/manage.py migrate --plan
+.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
+```
+
+In a second terminal run `npm --prefix frontend run dev -- --host 127.0.0.1` and open http://127.0.0.1:5173. Use the same hostname throughout. Create a candidate or recruiter account in the browser. To provision an administrator, run `.venv/bin/python backend/manage.py createsuperuser`. The API health endpoint is `/api/v1/health/`.
+
+## Verification
+
+```sh
+.venv/bin/pytest -q
+npm --prefix frontend run build
+npm --prefix frontend test
+```
+
+Browser tests use locally installed Google Chrome and a disposable SQLite database. Backend unit tests also use SQLite. Validate hosted PostgreSQL migration status separately with `.venv/bin/python backend/manage.py migrate --check`.
+
 ## Next milestone
 
-1. Document the Phase 1 architecture, folder structure, database relationships, API routes, and acceptance tests. Map the baseline implementation to the paper's methodology.
-2. Scaffold the Django API and React frontend, configure PostgreSQL and initial migrations, and add a repeatable local setup.
-3. Implement sign-in and role-based access for candidates, recruiters, and administrators. Verify the setup with initial tests and document how to run it.
+Implement profiles and organization membership, then published jobs, versioned private resumes and applications. Verify that only recruiters belonging to the hiring organization can review an application or change its status. [Phase 1 architecture and acceptance criteria](docs/architecture/09-phase-1-milestones.md)
