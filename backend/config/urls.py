@@ -8,3 +8,15 @@ for route, view in [
     ("login", views.sign_in), ("logout", views.sign_out), ("workspace/<str:role>", views.workspace),
 ]:
     urlpatterns.append(path(f"api/v1/{route}/", view))
+
+from rest_framework.routers import SimpleRouter
+from django.urls import include
+from recruitment import views as hiring
+
+router = SimpleRouter()
+for name, resource in [("profile", hiring.Profiles), ("entries", hiring.Entries),
+                       ("organizations", hiring.Organizations), ("jobs", hiring.Jobs),
+                       ("versions", hiring.Versions), ("applications", hiring.Applications)]:
+    router.register(name, resource, basename=name)
+urlpatterns.append(path("api/v1/", include(router.urls)))
+urlpatterns.append(path("api/v1/summary/", hiring.summary))

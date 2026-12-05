@@ -100,4 +100,10 @@ DATABASES["default"].setdefault("OPTIONS", {}).update({
     "sslmode": "require",
     "options": "-c search_path=hireflow",
 })
-CSRF_TRUSTED_ORIGINS = ["http://127.0.0.1:5173", "http://localhost:5173"]
+WEB_PORT = env.int("HIREFLOW_WEB_PORT", default=5173)
+CSRF_TRUSTED_ORIGINS = [f"http://{host}:{WEB_PORT}" for host in ("127.0.0.1", "localhost")]
+
+INSTALLED_APPS.append("recruitment")
+MEDIA_ROOT = BASE_DIR.parent / "media"
+FILE_UPLOAD_PERMISSIONS = 0o600
+FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o700

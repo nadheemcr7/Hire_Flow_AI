@@ -4,7 +4,7 @@ HireFlow AI is a final-year B.Tech Computer Science project for explainable resu
 
 ## Project status
 
-Milestone 1 provides registration, session authentication, role-specific workspaces and Django administration. Matching and evaluation follow the recruitment workflows in later milestones.
+Candidate and recruiter workspaces support professional profiles, team membership, job publishing, versioned resume uploads, applications and human review. Django administration handles platform accounts.
 
 ## Research plan
 
@@ -32,24 +32,26 @@ npm ci --prefix frontend
 
 Keep the shared configuration in the root `.env`. On a new checkout, copy `.env.example` to `.env` and supply a random Django secret and the URL-encoded database password locally. Use the Supabase session pooler on port 5432 with SSL required. Django uses the dedicated `hireflow` schema. On a new database, inspect the schemas and create that application schema before reviewing and applying migrations. The current development database is already migrated.
 
-After the one-time setup, start both servers from the repository root in one terminal.
+After the one-time setup, start the API, web server and resume parser from the repository root in one terminal.
 
 ```sh
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. The terminal shows Django and Vite output labeled `api` and `web`. Press Ctrl+C to stop both. Create a candidate or recruiter account in the browser. To provision an administrator, run `.venv/bin/python backend/manage.py createsuperuser`. The API health endpoint is `/api/v1/health/`.
+Open http://127.0.0.1:5173. The terminal labels each process `api`, `web` and `parser`. Press Ctrl+C to stop all three processes. If an earlier development session is running, restart it once to include the parser. Create a candidate or recruiter account in the browser. To provision an administrator, run `.venv/bin/python backend/manage.py createsuperuser`. The API health endpoint is `/api/v1/health/`.
 
 ## Verification
 
 ```sh
-.venv/bin/pytest -q
-npm --prefix frontend run build
-npm --prefix frontend test
+npm run check
 ```
 
 Browser tests use locally installed Google Chrome and a disposable SQLite database. Backend unit tests also use SQLite. Validate hosted PostgreSQL migration status separately with `.venv/bin/python backend/manage.py migrate --check`.
 
 ## Next milestone
 
-Implement profiles and organization membership, then published jobs, versioned private resumes and applications. Verify that only recruiters belonging to the hiring organization can review an application or change its status. [Phase 1 architecture and acceptance criteria](docs/architecture/09-phase-1-milestones.md)
+Implement Milestone 3 against the immutable job revision and selected resume version on each application. Use ready extraction results for preprocessing, domain-weighted TF-IDF, cosine similarity and per-job ranking. [Milestone plan](docs/architecture/09-phase-1-milestones.md)
+
+## Resume processing
+
+Uploaded files live under the git-ignored root media directory using generated names and restrictive filesystem permissions. Downloads go through Django session authorization. Development uses Django FileField storage on the local machine. A deployment needs shared private storage accessible to both the API and parser. The development worker polls the database for queued uploads and records ready or failed status. Scanned image-only PDFs require a text-based replacement.

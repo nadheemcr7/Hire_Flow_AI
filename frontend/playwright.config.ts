@@ -3,14 +3,21 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const database = join(mkdtempSync(join(tmpdir(), "hireflow-ui-")), "test.sqlite3");
+const directory = mkdtempSync(join(tmpdir(), "hireflow-ui-"));
+const database = join(directory, "test.sqlite3");
 export default defineConfig({
+  workers: 1,
   testDir: "./tests",
   use: { baseURL: "http://127.0.0.1:5187", channel: "chrome" },
-  webServer: [
-    { command: "../.venv/bin/python ../backend/manage.py migrate && ../.venv/bin/python ../backend/manage.py runserver 127.0.0.1:8017 --noreload",
-      env: { DJANGO_SETTINGS_MODULE: "config.test_settings", HIREFLOW_TEST_SQLITE: database },
-      url: "http://127.0.0.1:8017/api/v1/health/" },
-    { command: "npm run dev -- --host 127.0.0.1 --port 5187 --strictPort", env: { HIREFLOW_TEST_PROXY: "http://127.0.0.1:8017" }, url: "http://127.0.0.1:5187" }
-  ]
+  webServer: {
+    command: "../.venv/bin/python ../backend/manage.py migrate && npm --prefix .. run dev",
+    env: {
+      DJANGO_SETTINGS_MODULE: "config.test_settings",
+      HIREFLOW_TEST_MEDIA: directory,
+      HIREFLOW_TEST_SQLITE: database,
+      HIREFLOW_WEB_PORT: "5187",
+      HIREFLOW_API_PORT: "8017",
+    },
+    url: "http://127.0.0.1:5187/api/v1/health/",
+  }
 });

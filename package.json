@@ -2,7 +2,8 @@
   "name": "hireflow-ai",
   "private": true,
   "scripts": {
-    "dev": "concurrently --kill-others --success first --names api,web \".venv/bin/python backend/manage.py runserver 127.0.0.1:8000\" \"npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort\""
+    "dev": "concurrently --kill-others --success first --names api,web,parser \".venv/bin/python backend/manage.py runserver 127.0.0.1:${HIREFLOW_API_PORT:-8000}\" \"npm --prefix frontend run dev -- --host 127.0.0.1 --port ${HIREFLOW_WEB_PORT:-5173} --strictPort\" \".venv/bin/python backend/manage.py parse_resumes\"",
+    "check": ".venv/bin/pytest -q && npm --prefix frontend run build && npm --prefix frontend test"
   },
   "devDependencies": {
     "concurrently": "^9.2.5"

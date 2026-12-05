@@ -2,14 +2,9 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { api } from "./api";
 import "./style.css";
+import { Workspace } from "./workspace";
 
 type Identity = { username: string; role: "candidate" | "recruiter" | "administrator" };
-const descriptions = {
-  candidate: "Your profile, resumes and applications will appear here as recruitment opens.",
-  recruiter: "Organization setup, job postings and application review are planned for the next milestone.",
-  administrator: "Manage access and inspect the application through Django administration."
-};
-
 function App() {
   const [user, setUser] = useState<Identity | null>(null);
   const [register, setRegister] = useState(false);
@@ -31,8 +26,8 @@ function App() {
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
-  return <><header>HireFlow AI</header><main>{user ? <>
-    <small>Signed in as {user.username}</small><h1>{user.role} workspace</h1><p>{descriptions[user.role]}</p>
+  return <><header>HireFlow AI</header><main className={user?"signed-in":""}>{user ? <>
+    <small>Signed in as {user.username}</small><h1>{user.role} workspace</h1>{user.role!=="administrator" && <Workspace user={user}/>}
     {user.role === "administrator" && <p><a href="/admin/">Open administration</a></p>}
     <button onClick={async () => { try { await api("logout", {}); setUser(null); setError(""); } catch(e) { setError((e as Error).message); } }}>Sign out</button>
   </> : <><h1>{register ? "Create an account" : "Sign in"}</h1>

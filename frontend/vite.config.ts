@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 
+const backend = "http://127.0.0.1:" + (process.env.HIREFLOW_API_PORT ?? "8000");
 export default defineConfig({
   envPrefix: [],
-  server: { proxy: { "/api": process.env.HIREFLOW_TEST_PROXY ?? "http://127.0.0.1:8000", "/admin": "http://127.0.0.1:8000", "/static": "http://127.0.0.1:8000" } }
+  server: { proxy: { "/api": backend, "/admin": backend, "/static": backend } },
 });
