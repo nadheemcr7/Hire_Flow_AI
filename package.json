@@ -1,0 +1,10 @@
+{
+  "name": "hireflow-ai",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others --success first --names api,web \".venv/bin/python backend/manage.py runserver 127.0.0.1:8000\" \"npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

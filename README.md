@@ -26,17 +26,19 @@ Use Python 3.12, Node 20.19 or later and npm. From the repository root:
 ```sh
 python3.12 -m venv .venv
 .venv/bin/pip install -r backend/requirements.lock
+npm ci
 npm ci --prefix frontend
 ```
 
 Keep the shared configuration in the root `.env`. On a new checkout, copy `.env.example` to `.env` and supply a random Django secret and the URL-encoded database password locally. Use the Supabase session pooler on port 5432 with SSL required. Django uses the dedicated `hireflow` schema. On a new database, inspect the schemas and create that application schema before reviewing and applying migrations. The current development database is already migrated.
 
+After the one-time setup, start both servers from the repository root in one terminal.
+
 ```sh
-.venv/bin/python backend/manage.py migrate --plan
-.venv/bin/python backend/manage.py runserver 127.0.0.1:8000
+npm run dev
 ```
 
-In a second terminal run `npm --prefix frontend run dev -- --host 127.0.0.1` and open http://127.0.0.1:5173. Use the same hostname throughout. Create a candidate or recruiter account in the browser. To provision an administrator, run `.venv/bin/python backend/manage.py createsuperuser`. The API health endpoint is `/api/v1/health/`.
+Open http://127.0.0.1:5173. The terminal shows Django and Vite output labeled `api` and `web`. Press Ctrl+C to stop both. Create a candidate or recruiter account in the browser. To provision an administrator, run `.venv/bin/python backend/manage.py createsuperuser`. The API health endpoint is `/api/v1/health/`.
 
 ## Verification
 
