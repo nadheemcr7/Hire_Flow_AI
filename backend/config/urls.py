@@ -13,7 +13,11 @@ from rest_framework.routers import SimpleRouter
 from django.urls import include
 from recruitment import views as hiring
 
+from recruitment.matching_api import Runs, Results
+
 router = SimpleRouter()
+router.register("matching-runs", Runs, basename="matching-run")
+router.register("matching-results", Results, basename="matching-result")
 for name, resource in [("profile", hiring.Profiles), ("entries", hiring.Entries),
                        ("organizations", hiring.Organizations), ("jobs", hiring.Jobs),
                        ("versions", hiring.Versions), ("applications", hiring.Applications)]:

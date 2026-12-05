@@ -1,0 +1,13 @@
+{
+  "general-it": {
+    "version": 1,
+    "default": 0.5,
+    "weights": {
+      "python": 1, "etl": 1, "nlp": 1, "scrum": 0.8, "postgresql": 1,
+      "c++": 1, "c#": 1, ".net": 1, "node.js": 1, "rest": 0.8, "api": 0.8,
+      "django": 1, "sql": 1, "linux": 0.9, "docker": 1, "kubernetes": 1,
+      "terraform": 1, "siem": 1, "project": 0.25, "management": 0.25
+    }
+  },
+  "uniform": {"version": 1, "default": 1, "weights": {}}
+}

@@ -38,7 +38,7 @@ After the one-time setup, start the API, web server and resume parser from the r
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. The terminal labels each process `api`, `web` and `parser`. Press Ctrl+C to stop all three processes. If an earlier development session is running, restart it once to include the parser. Create a candidate or recruiter account in the browser. To provision an administrator, run `.venv/bin/python backend/manage.py createsuperuser`. The API health endpoint is `/api/v1/health/`.
+Open http://127.0.0.1:5173. The terminal labels each process `api`, `web` and `parser`. Press Ctrl+C to stop all three processes. If an earlier development session is running, restart it after updating the Python dependencies so the worker loads the matching engine. Create a candidate or recruiter account in the browser. To provision an administrator, run `.venv/bin/python backend/manage.py createsuperuser`. The API health endpoint is `/api/v1/health/`.
 
 ## Verification
 
@@ -48,9 +48,13 @@ npm run check
 
 Browser tests use locally installed Google Chrome and a disposable SQLite database. Backend unit tests also use SQLite. Validate hosted PostgreSQL migration status separately with `.venv/bin/python backend/manage.py migrate --check`.
 
+## Recruiter matching
+
+Open **Matching**, select a published vacancy with applications and choose **Run matching**. The development worker scores the original submitted resume against each application's job revision. Recruiters can inspect prior runs, filter rankings, read candidate profiles and download the submitted version. Scores describe baseline lexical relevance. [Algorithm and worked example](docs/architecture/07-base-paper-algorithm-mapping.md)
+
 ## Next milestone
 
-Implement Milestone 3 against the immutable job revision and selected resume version on each application. Use ready extraction results for preprocessing, domain-weighted TF-IDF, cosine similarity and per-job ranking. [Milestone plan](docs/architecture/09-phase-1-milestones.md)
+Milestone 4 will implement greedy one-to-one assignment and compare keyword overlap, weighted TF-IDF and the reference Sentence Transformer on versioned evaluation data.
 
 ## Resume processing
 

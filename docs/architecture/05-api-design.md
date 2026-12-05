@@ -23,3 +23,15 @@ Collection lists use page-number pagination with 12 results and the keys `count`
 | applications/{id}/notes/ | GET private notes or POST text as a member of the receiving organization. |
 
 A job create body can be `{"organization":1,"title":"Python Developer","description":"Build APIs","requirements":[{"text":"Python","category":"Skill","mandatory":true,"position":0}]}`. A successful creation returns HTTP 201 with its ID and draft status. Once published, a candidate can submit `{"job":1,"version":2}` to applications/. The 201 response includes stage Applied and the submission event. A duplicate submission returns 400. Objects outside the current user's scope return 404 or 403.
+
+## Matching API
+
+| Path under /api/v1/ | Request and response |
+| --- | --- |
+| matching-runs/ | POST `{"job":1,"profile":"general-it"}` queues a frozen manifest for a published job. Organization owners, admins and recruiters may start a run. The optional alternate profile is uniform. Repeating the same submission set and configuration returns the existing run. HTTP 202 means queued/running and 200 returns a terminal run. |
+| matching-runs/?job=1 | GET paginated run history within the caller's organizations. Reviewers can read results. Candidate accounts cannot access matching routes. |
+| matching-runs/{id}/ | GET status, input count, versioned configuration, timestamps, attempts and any run failure. The worker publishes results atomically on completion. |
+| matching-results/?run=1 | GET ranked rows with application ID, candidate username, job revision, resume version, nullable rank and score, and any processing reason. Supports search, state=scored or review, ordering=rank or -rank, page and limit (maximum 100). |
+| matching-results/{id}/ | GET one authorized completed result. The linked application profile and version download retain their existing permission checks. |
+
+A failed run may be retried by submitting the same job and profile. Workers reclaim an interrupted run after 20 minutes and fence writes by attempt number. Three attempts exhaust the retry budget. Result rows include every application in the submission manifest regardless of hiring stage.

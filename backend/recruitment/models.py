@@ -181,3 +181,33 @@ class Note(models.Model):
     actor = models.ForeignKey(USER, on_delete=models.PROTECT)
     text = models.CharField(max_length=2000)
     created = models.DateTimeField(auto_now_add=True)
+
+
+class MatchingRun(models.Model):
+    job = models.ForeignKey(Job, on_delete=models.PROTECT)
+    creator = models.ForeignKey(USER, on_delete=models.PROTECT)
+    signature = models.CharField(max_length=64, unique=True)
+    configuration = models.JSONField()
+    status = models.CharField(max_length=12, default="queued", db_index=True)
+    created = models.DateTimeField(auto_now_add=True)
+    started = models.DateTimeField(null=True)
+    finished = models.DateTimeField(null=True)
+    attempts = models.PositiveIntegerField(default=0)
+    error = models.CharField(max_length=200, blank=True)
+
+
+class MatchingResult(models.Model):
+    run = models.ForeignKey(MatchingRun, related_name="results", on_delete=models.CASCADE)
+    application = models.ForeignKey(Application, on_delete=models.PROTECT)
+    revision = models.ForeignKey(JobRevision, on_delete=models.PROTECT)
+    version = models.ForeignKey(Version, on_delete=models.PROTECT)
+    rank = models.PositiveIntegerField(null=True)
+    score = models.FloatField(null=True)
+    error = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["run","application"],name="matching_run_application"),
+            models.UniqueConstraint(fields=["run","rank"],name="matching_run_rank"),
+            models.CheckConstraint(condition=models.Q(score__gte=0,score__lte=1),name="matching_cosine_range"),
+        ]

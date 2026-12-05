@@ -1,3 +1,4 @@
+import { Matching } from "./matching";
 import React, { useEffect, useState } from "react";
 import { api } from "./api";
 
@@ -346,6 +347,7 @@ export function Workspace({
           "Jobs",
           "Applicants",
           "Pipeline",
+          "Matching",
           "Settings",
         ];
   const [jobFilter, J] = useState("");
@@ -671,6 +673,7 @@ export function Workspace({
             />
           </>
         )}
+        {view === "Matching" && <Options resource="jobs" rev={rev}>{rows=><Matching jobs={rows.map(j=>({id:j.id,title:j.title,company:j.company,status:j.status,my_role:j.my_role}))}/>}</Options>}
         {view === "Pipeline" && (
           <Options resource="jobs" rev={rev}>
             {(rows) => (

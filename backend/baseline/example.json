@@ -1,0 +1,8 @@
+{
+  "profile": "general-it",
+  "stemming": false,
+  "pairs": [
+    {"application": 1, "job": "Python project", "resume": "Python"},
+    {"application": 2, "job": "Python project", "resume": "Project"}
+  ]
+}

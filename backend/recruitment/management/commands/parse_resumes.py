@@ -3,6 +3,7 @@ import time
 from django.core.management.base import BaseCommand
 from django.db import close_old_connections, connection, transaction
 
+from recruitment.matching import process_one
 from recruitment.models import Version
 from recruitment.parsing import extract
 
@@ -29,7 +30,8 @@ class Command(BaseCommand):
                 )
                 if row:
                     extract(row)
+            matched = process_one()
             if options["once"]:
                 return
-            if not row:
+            if not row and not matched:
                 time.sleep(2)

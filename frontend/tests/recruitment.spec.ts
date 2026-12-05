@@ -99,7 +99,7 @@ test("versioned application from publication through shortlist", async ({
   }
   await upload(1);
   await candidate.getByRole("link", { name: "Explore Jobs" }).click();
-  await candidate.getByRole("button", { name: "Apply", exact: true }).click();
+  await candidate.getByRole("article").filter({ has: candidate.getByRole("heading", { name: "Python Developer", exact: true }) }).getByRole("button", { name: "Apply", exact: true }).click();
   await expect(candidate.getByRole("status")).toHaveText("Changes saved.");
   await upload(2);
 

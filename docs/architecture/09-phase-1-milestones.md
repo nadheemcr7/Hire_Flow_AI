@@ -5,3 +5,5 @@
 3. Baseline: deterministic preprocessing, domain-weighted TF-IDF, cosine scores and per-job ranking pass independent fixture tests.
 4. Evaluation: reproduce greedy assignment and benchmark keyword and Sentence Transformer models on versioned datasets. Persist inputs and results.
 5. Integration: recruiter triggers a batch, follows progress and reads stored results. Benchmark the 1,000-resume target, publish limitations, then tag the verified baseline.
+
+Milestone 3 delivered per-job weighted TF-IDF ranking, versioned run history and the recruiter matching view. Milestone 4 can reuse the independent baseline module and frozen configurations for assignment and comparison experiments.
