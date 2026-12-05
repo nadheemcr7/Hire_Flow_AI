@@ -1,0 +1,664 @@
+{
+  "deduplicated": {
+    "id": "6f8cd476131a4f97b0581438557a96ac",
+    "created": "2026-12-05T13:34:39.393049+00:00",
+    "protocol": "retrieval-v1",
+    "dataset": {
+      "name": "Glassdoor and two resume domains",
+      "version": "1-deduplicated",
+      "license": "Jobs publisher: CC0. Resume mirror card: MIT. Raw texts local only.",
+      "source": "Kaggle rashikrahmanpritom Glassdoor v1 and brackozi/Resume dcac2bd6",
+      "label_basis": "Category proxy from original resume category and predeclared query-title rule",
+      "limitations": "No recruiter judgments. Data engineer mentioning Hadoop is a proxy. MiniLM truncates long inputs. Job mix is imbalanced."
+    },
+    "sha256": "fafd4cf5dcf170615b61c5fa906f72b95bfc8c8d6cdddd73e298f3b76508be2d",
+    "k": 10,
+    "jobs": 262,
+    "documents": 17,
+    "python": "3.12.11",
+    "seed": 0,
+    "implementation_sha256": "84d9285df788b6c0e42e37d8d91d8a192ee3326ae2de4bd85c2c2a2c50fc1f13",
+    "assignment_diagnostic": {
+      "source": "controlled synthetic counterexample",
+      "matrix": [
+        [
+          0.9,
+          0.8
+        ],
+        [
+          0.85,
+          0.1
+        ]
+      ],
+      "greedy": [
+        [
+          0,
+          0,
+          0.9
+        ],
+        [
+          1,
+          1,
+          0.1
+        ]
+      ],
+      "optimal_total": 1.65,
+      "optimal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "methods": {
+      "keyword": {
+        "status": "complete",
+        "config": {
+          "overlap": "unique matching tokens divided by unique query tokens",
+          "preprocessing": {
+            "implementation": "weighted-tfidf/1",
+            "preprocessing": "english/1",
+            "profile": "general-it",
+            "weighting": {
+              "version": 1,
+              "default": 0.5,
+              "weights": {
+                "python": 1,
+                "etl": 1,
+                "nlp": 1,
+                "scrum": 0.8,
+                "postgresql": 1,
+                "c++": 1,
+                "c#": 1,
+                ".net": 1,
+                "node.js": 1,
+                "rest": 0.8,
+                "api": 0.8,
+                "django": 1,
+                "sql": 1,
+                "linux": 0.9,
+                "docker": 1,
+                "kubernetes": 1,
+                "terraform": 1,
+                "siem": 1,
+                "project": 0.25,
+                "management": 0.25
+              }
+            },
+            "stemming": false,
+            "vectorizer": {
+              "norm": "l2",
+              "min_df": 1,
+              "max_df": 1.0,
+              "smooth_idf": true
+            },
+            "corpus": "unique normalized documents from eligible pairs",
+            "packages": {
+              "nltk": "3.10.4",
+              "simplemma": "1.2.0",
+              "scikit-learn": "1.9.1",
+              "numpy": "2.5.5",
+              "scipy": "1.18.1"
+            }
+          }
+        },
+        "seconds": 0.2056271250003192,
+        "macro": {
+          "precision": 0.533969465648855,
+          "recall": 0.541330425299891,
+          "ndcg": 0.6269109901604317,
+          "mrr": 0.9809160305343512
+        },
+        "categories": {
+          "Data Science": {
+            "precision": 0.5330708661417323,
+            "recall": 0.5330708661417323,
+            "ndcg": 0.626479080226811,
+            "mrr": 0.9921259842519685
+          },
+          "Hadoop": {
+            "precision": 0.5625,
+            "recall": 0.8035714285714286,
+            "ndcg": 0.6406241305528896,
+            "mrr": 0.625
+          }
+        },
+        "assignment_total": 5.713813538170937,
+        "assignment_relevant_fraction": 0.5882352941176471
+      },
+      "tfidf": {
+        "status": "complete",
+        "config": {
+          "fit": "unique normalized candidate documents",
+          "baseline": {
+            "implementation": "weighted-tfidf/1",
+            "preprocessing": "english/1",
+            "profile": "uniform",
+            "weighting": {
+              "version": 1,
+              "default": 1,
+              "weights": {}
+            },
+            "stemming": false,
+            "vectorizer": {
+              "norm": "l2",
+              "min_df": 1,
+              "max_df": 1.0,
+              "smooth_idf": true
+            },
+            "corpus": "unique normalized documents from eligible pairs",
+            "packages": {
+              "nltk": "3.10.4",
+              "simplemma": "1.2.0",
+              "scikit-learn": "1.9.1",
+              "numpy": "2.5.5",
+              "scipy": "1.18.1"
+            }
+          }
+        },
+        "seconds": 0.1338390420005453,
+        "macro": {
+          "precision": 0.600381679389313,
+          "recall": 0.60659760087241,
+          "ndcg": 0.6748859963556898,
+          "mrr": 0.9386132315521628
+        },
+        "categories": {
+          "Data Science": {
+            "precision": 0.6043307086614174,
+            "recall": 0.6043307086614174,
+            "ndcg": 0.6762214799467197,
+            "mrr": 0.943241469816273
+          },
+          "Hadoop": {
+            "precision": 0.475,
+            "recall": 0.6785714285714286,
+            "ndcg": 0.6324843923404909,
+            "mrr": 0.7916666666666666
+          }
+        },
+        "assignment_total": 4.970523726998902,
+        "assignment_relevant_fraction": 0.6470588235294118,
+        "precision_delta_vs_keyword": {
+          "mean": 0.06641221374045801,
+          "percentile_95": [
+            0.05631646485917346,
+            0.07595419847328243
+          ],
+          "clusters": 261,
+          "resamples": 1000,
+          "seed": 0
+        }
+      },
+      "weighted": {
+        "status": "complete",
+        "config": {
+          "fit": "unique normalized candidate documents",
+          "baseline": {
+            "implementation": "weighted-tfidf/1",
+            "preprocessing": "english/1",
+            "profile": "general-it",
+            "weighting": {
+              "version": 1,
+              "default": 0.5,
+              "weights": {
+                "python": 1,
+                "etl": 1,
+                "nlp": 1,
+                "scrum": 0.8,
+                "postgresql": 1,
+                "c++": 1,
+                "c#": 1,
+                ".net": 1,
+                "node.js": 1,
+                "rest": 0.8,
+                "api": 0.8,
+                "django": 1,
+                "sql": 1,
+                "linux": 0.9,
+                "docker": 1,
+                "kubernetes": 1,
+                "terraform": 1,
+                "siem": 1,
+                "project": 0.25,
+                "management": 0.25
+              }
+            },
+            "stemming": false,
+            "vectorizer": {
+              "norm": "l2",
+              "min_df": 1,
+              "max_df": 1.0,
+              "smooth_idf": true
+            },
+            "corpus": "unique normalized documents from eligible pairs",
+            "packages": {
+              "nltk": "3.10.4",
+              "simplemma": "1.2.0",
+              "scikit-learn": "1.9.1",
+              "numpy": "2.5.5",
+              "scipy": "1.18.1"
+            }
+          }
+        },
+        "seconds": 0.12839379099932557,
+        "macro": {
+          "precision": 0.6083969465648855,
+          "recall": 0.6146128680479825,
+          "ndcg": 0.6815004734012703,
+          "mrr": 0.9370229007633588
+        },
+        "categories": {
+          "Data Science": {
+            "precision": 0.6125984251968504,
+            "recall": 0.6125984251968504,
+            "ndcg": 0.6830005252741372,
+            "mrr": 0.9416010498687664
+          },
+          "Hadoop": {
+            "precision": 0.475,
+            "recall": 0.6785714285714286,
+            "ndcg": 0.6338738264377456,
+            "mrr": 0.7916666666666666
+          }
+        },
+        "assignment_total": 4.979391613685803,
+        "assignment_relevant_fraction": 0.5882352941176471,
+        "precision_delta_vs_keyword": {
+          "mean": 0.0744274809160305,
+          "percentile_95": [
+            0.06450381679389312,
+            0.08429268667193118
+          ],
+          "clusters": 261,
+          "resamples": 1000,
+          "seed": 0
+        }
+      },
+      "minilm": {
+        "status": "complete",
+        "config": {
+          "model": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+          "device": "cpu",
+          "batch_size": 8,
+          "pooling": "model defaults",
+          "packages": {
+            "torch": "2.15.0",
+            "transformers": "4.57.6",
+            "sentence-transformers": "5.1.2",
+            "tokenizers": "0.22.2"
+          }
+        },
+        "seconds": 7.92560529200091,
+        "macro": {
+          "precision": 0.6106870229007634,
+          "recall": 0.617720828789531,
+          "ndcg": 0.6570235653181685,
+          "mrr": 0.892657215557979
+        },
+        "categories": {
+          "Data Science": {
+            "precision": 0.612992125984252,
+            "recall": 0.612992125984252,
+            "ndcg": 0.6564904476689667,
+            "mrr": 0.8989876265466816
+          },
+          "Hadoop": {
+            "precision": 0.5375,
+            "recall": 0.7678571428571428,
+            "ndcg": 0.6739500506803255,
+            "mrr": 0.6916666666666667
+          }
+        },
+        "assignment_total": 10.93752270936966,
+        "assignment_relevant_fraction": 0.5882352941176471,
+        "precision_delta_vs_keyword": {
+          "mean": 0.0767175572519084,
+          "percentile_95": [
+            0.059385188584415015,
+            0.09351145038167939
+          ],
+          "clusters": 261,
+          "resamples": 1000,
+          "seed": 0
+        }
+      }
+    }
+  },
+  "all82": {
+    "id": "7a6dc0cf236c45dd90f1becb8be23d37",
+    "created": "2026-12-05T13:34:49.541086+00:00",
+    "protocol": "retrieval-v1",
+    "dataset": {
+      "name": "Glassdoor and two resume domains",
+      "version": "1-all82",
+      "license": "Jobs publisher: CC0. Resume mirror card: MIT. Raw texts local only.",
+      "source": "Kaggle rashikrahmanpritom Glassdoor v1 and brackozi/Resume dcac2bd6",
+      "label_basis": "Category proxy from original resume category and predeclared query-title rule",
+      "limitations": "No recruiter judgments. Data engineer mentioning Hadoop is a proxy. MiniLM truncates long inputs. Job mix is imbalanced."
+    },
+    "sha256": "3f66e7cd71a1c3d08085976a80d1f213f721ebfd44631da882f2fb9d0af7ffcd",
+    "k": 10,
+    "jobs": 262,
+    "documents": 82,
+    "python": "3.12.11",
+    "seed": 0,
+    "implementation_sha256": "84d9285df788b6c0e42e37d8d91d8a192ee3326ae2de4bd85c2c2a2c50fc1f13",
+    "assignment_diagnostic": {
+      "source": "controlled synthetic counterexample",
+      "matrix": [
+        [
+          0.9,
+          0.8
+        ],
+        [
+          0.85,
+          0.1
+        ]
+      ],
+      "greedy": [
+        [
+          0,
+          0,
+          0.9
+        ],
+        [
+          1,
+          1,
+          0.1
+        ]
+      ],
+      "optimal_total": 1.65,
+      "optimal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "methods": {
+      "keyword": {
+        "status": "complete",
+        "config": {
+          "overlap": "unique matching tokens divided by unique query tokens",
+          "preprocessing": {
+            "implementation": "weighted-tfidf/1",
+            "preprocessing": "english/1",
+            "profile": "general-it",
+            "weighting": {
+              "version": 1,
+              "default": 0.5,
+              "weights": {
+                "python": 1,
+                "etl": 1,
+                "nlp": 1,
+                "scrum": 0.8,
+                "postgresql": 1,
+                "c++": 1,
+                "c#": 1,
+                ".net": 1,
+                "node.js": 1,
+                "rest": 0.8,
+                "api": 0.8,
+                "django": 1,
+                "sql": 1,
+                "linux": 0.9,
+                "docker": 1,
+                "kubernetes": 1,
+                "terraform": 1,
+                "siem": 1,
+                "project": 0.25,
+                "management": 0.25
+              }
+            },
+            "stemming": false,
+            "vectorizer": {
+              "norm": "l2",
+              "min_df": 1,
+              "max_df": 1.0,
+              "smooth_idf": true
+            },
+            "corpus": "unique normalized documents from eligible pairs",
+            "packages": {
+              "nltk": "3.10.4",
+              "simplemma": "1.2.0",
+              "scikit-learn": "1.9.1",
+              "numpy": "2.5.5",
+              "scipy": "1.18.1"
+            }
+          }
+        },
+        "seconds": 0.2815195000002859,
+        "macro": {
+          "precision": 0.8244274809160306,
+          "recall": 0.20588876772082879,
+          "ndcg": 0.8650577036302477,
+          "mrr": 0.9685932388222465
+        },
+        "categories": {
+          "Data Science": {
+            "precision": 0.831496062992126,
+            "recall": 0.2078740157480315,
+            "ndcg": 0.8762723992466347,
+            "mrr": 0.9865016872890888
+          },
+          "Hadoop": {
+            "precision": 0.6,
+            "recall": 0.14285714285714285,
+            "ndcg": 0.5089911178099612,
+            "mrr": 0.4
+          }
+        },
+        "assignment_total": 21.50897926261019,
+        "assignment_relevant_fraction": 0.524390243902439
+      },
+      "tfidf": {
+        "status": "complete",
+        "config": {
+          "fit": "unique normalized candidate documents",
+          "baseline": {
+            "implementation": "weighted-tfidf/1",
+            "preprocessing": "english/1",
+            "profile": "uniform",
+            "weighting": {
+              "version": 1,
+              "default": 1,
+              "weights": {}
+            },
+            "stemming": false,
+            "vectorizer": {
+              "norm": "l2",
+              "min_df": 1,
+              "max_df": 1.0,
+              "smooth_idf": true
+            },
+            "corpus": "unique normalized documents from eligible pairs",
+            "packages": {
+              "nltk": "3.10.4",
+              "simplemma": "1.2.0",
+              "scikit-learn": "1.9.1",
+              "numpy": "2.5.5",
+              "scipy": "1.18.1"
+            }
+          }
+        },
+        "seconds": 0.1641473750005389,
+        "macro": {
+          "precision": 0.8297709923664123,
+          "recall": 0.2072064703744093,
+          "ndcg": 0.8450159258905834,
+          "mrr": 0.8983013415315545
+        },
+        "categories": {
+          "Data Science": {
+            "precision": 0.8354330708661417,
+            "recall": 0.20885826771653543,
+            "ndcg": 0.8512200195044425,
+            "mrr": 0.9048970093313234
+          },
+          "Hadoop": {
+            "precision": 0.65,
+            "recall": 0.15476190476190477,
+            "ndcg": 0.6480359536505569,
+            "mrr": 0.6888888888888889
+          }
+        },
+        "assignment_total": 20.565268219752678,
+        "assignment_relevant_fraction": 0.524390243902439,
+        "precision_delta_vs_keyword": {
+          "mean": 0.00534351145038168,
+          "percentile_95": [
+            -0.02836337513061651,
+            0.038179649548924346
+          ],
+          "clusters": 261,
+          "resamples": 1000,
+          "seed": 0
+        }
+      },
+      "weighted": {
+        "status": "complete",
+        "config": {
+          "fit": "unique normalized candidate documents",
+          "baseline": {
+            "implementation": "weighted-tfidf/1",
+            "preprocessing": "english/1",
+            "profile": "general-it",
+            "weighting": {
+              "version": 1,
+              "default": 0.5,
+              "weights": {
+                "python": 1,
+                "etl": 1,
+                "nlp": 1,
+                "scrum": 0.8,
+                "postgresql": 1,
+                "c++": 1,
+                "c#": 1,
+                ".net": 1,
+                "node.js": 1,
+                "rest": 0.8,
+                "api": 0.8,
+                "django": 1,
+                "sql": 1,
+                "linux": 0.9,
+                "docker": 1,
+                "kubernetes": 1,
+                "terraform": 1,
+                "siem": 1,
+                "project": 0.25,
+                "management": 0.25
+              }
+            },
+            "stemming": false,
+            "vectorizer": {
+              "norm": "l2",
+              "min_df": 1,
+              "max_df": 1.0,
+              "smooth_idf": true
+            },
+            "corpus": "unique normalized documents from eligible pairs",
+            "packages": {
+              "nltk": "3.10.4",
+              "simplemma": "1.2.0",
+              "scikit-learn": "1.9.1",
+              "numpy": "2.5.5",
+              "scipy": "1.18.1"
+            }
+          }
+        },
+        "seconds": 0.16544516700014356,
+        "macro": {
+          "precision": 0.832824427480916,
+          "recall": 0.20796982915303527,
+          "ndcg": 0.8462432341322327,
+          "mrr": 0.8951225195500004
+        },
+        "categories": {
+          "Data Science": {
+            "precision": 0.8385826771653544,
+            "recall": 0.2096456692913386,
+            "ndcg": 0.8524859831237815,
+            "mrr": 0.9016180669723977
+          },
+          "Hadoop": {
+            "precision": 0.65,
+            "recall": 0.15476190476190477,
+            "ndcg": 0.6480359536505569,
+            "mrr": 0.6888888888888889
+          }
+        },
+        "assignment_total": 20.847180226342754,
+        "assignment_relevant_fraction": 0.524390243902439,
+        "precision_delta_vs_keyword": {
+          "mean": 0.008396946564885493,
+          "percentile_95": [
+            -0.025007183908045974,
+            0.04318841504937009
+          ],
+          "clusters": 261,
+          "resamples": 1000,
+          "seed": 0
+        }
+      },
+      "minilm": {
+        "status": "complete",
+        "config": {
+          "model": "sentence-transformers/all-MiniLM-L6-v2",
+          "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+          "device": "cpu",
+          "batch_size": 8,
+          "pooling": "model defaults",
+          "packages": {
+            "torch": "2.15.0",
+            "transformers": "4.57.6",
+            "sentence-transformers": "5.1.2",
+            "tokenizers": "0.22.2"
+          }
+        },
+        "seconds": 9.221082374999241,
+        "macro": {
+          "precision": 0.7061068702290076,
+          "recall": 0.17628135223555072,
+          "ndcg": 0.7344926451842642,
+          "mrr": 0.8327102568151342
+        },
+        "categories": {
+          "Data Science": {
+            "precision": 0.7070866141732284,
+            "recall": 0.1767716535433071,
+            "ndcg": 0.7379321848110406,
+            "mrr": 0.8409454828544972
+          },
+          "Hadoop": {
+            "precision": 0.675,
+            "recall": 0.1607142857142857,
+            "ndcg": 0.6252872620341112,
+            "mrr": 0.5712418300653594
+          }
+        },
+        "assignment_total": 48.90986692905426,
+        "assignment_relevant_fraction": 0.5,
+        "precision_delta_vs_keyword": {
+          "mean": -0.11832061068702289,
+          "percentile_95": [
+            -0.1641378579158258,
+            -0.07251908396946564
+          ],
+          "clusters": 261,
+          "resamples": 1000,
+          "seed": 0
+        }
+      }
+    }
+  }
+}

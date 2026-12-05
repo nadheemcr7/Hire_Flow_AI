@@ -7,3 +7,5 @@
 5. Integration: recruiter triggers a batch, follows progress and reads stored results. Benchmark the 1,000-resume target, publish limitations, then tag the verified baseline.
 
 Milestone 3 delivered per-job weighted TF-IDF ranking, versioned run history and the recruiter matching view. Milestone 4 can reuse the independent baseline module and frozen configurations for assignment and comparison experiments.
+
+Milestone 4 delivered a separate greedy assignment module, four measured retrieval methods, duplicate sensitivity analysis and a platform-admin experiment dashboard. The next milestone is the verified Phase 1 integration, full-document processing benchmark and release report. Human annotation is a separate follow-up with a documented template.

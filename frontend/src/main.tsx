@@ -28,7 +28,7 @@ function App() {
   }
   return <><header>HireFlow AI</header><main className={user?"signed-in":""}>{user ? <>
     <small>Signed in as {user.username}</small><h1>{user.role} workspace</h1>{user.role!=="administrator" && <Workspace user={user}/>}
-    {user.role === "administrator" && <p><a href="/admin/">Open administration</a></p>}
+    {user.role === "administrator" && <p><a href="/admin/">Open administration</a> · <a href="/research/">Research experiments</a></p>}
     <button onClick={async () => { try { await api("logout", {}); setUser(null); setError(""); } catch(e) { setError((e as Error).message); } }}>Sign out</button>
   </> : <><h1>{register ? "Create an account" : "Sign in"}</h1>
     <form onSubmit={submit}>

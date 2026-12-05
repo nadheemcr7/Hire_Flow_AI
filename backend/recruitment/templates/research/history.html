@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h1>Research experiments</h1><p><a href="/">Workspace</a></p>
+<table><thead><tr><th>Dataset and version</th><th>Executed (UTC)</th><th>Queries</th><th>Documents</th><th>Relevance labels</th></tr></thead>
+<tbody>{% for run in runs %}<tr><td><a href="{% url 'research-run' run.id %}">{{ run.dataset.name }} · {{ run.dataset.version }}</a></td><td>{{ run.created }}</td><td>{{ run.jobs }}</td><td>{{ run.documents }}</td><td>{{ run.dataset.label_basis }}</td></tr>{% empty %}<tr><td colspan="5">No saved experiments.</td></tr>{% endfor %}</tbody></table>
+{% if runs.has_previous %}<a href="?page={{ runs.previous_page_number }}">Previous</a>{% endif %}
+{% if runs.has_next %}<a href="?page={{ runs.next_page_number }}">Next</a>{% endif %}
+{% endblock %}

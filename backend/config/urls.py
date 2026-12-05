@@ -24,3 +24,11 @@ for name, resource in [("profile", hiring.Profiles), ("entries", hiring.Entries)
     router.register(name, resource, basename=name)
 urlpatterns.append(path("api/v1/", include(router.urls)))
 urlpatterns.append(path("api/v1/summary/", hiring.summary))
+
+from research import views as research_views
+
+urlpatterns += [
+    path("research/",research_views.history,name="research-history"),
+    path("research/<slug:run_id>/",research_views.detail,name="research-run"),
+    path("research/<slug:run_id>/export/<str:kind>/",research_views.export,name="research-export"),
+]

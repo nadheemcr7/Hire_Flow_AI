@@ -1,0 +1,5 @@
+{
+  "name":"Token retrieval fixture","version":"1","source":"HireFlow AI synthetic unit-test tokens","license":"CC0-1.0","label_basis":"Explicit synthetic binary judgments","limitations":"Toy strings for verification only. No applicants or hiring judgments.",
+  "jobs":[{"id":"j1","category":"software","text":"Python SQL","relevant":["d1","d2"]},{"id":"j2","category":"design","text":"typography layout","relevant":["d3"]}],
+  "documents":[{"id":"d1","text":"Python SQL"},{"id":"d2","text":"Python programming"},{"id":"d3","text":"typography layout"},{"id":"d4","text":"sales accounting"}]
+}

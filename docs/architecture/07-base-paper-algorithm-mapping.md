@@ -35,3 +35,5 @@ PYTHONPATH=backend .venv/bin/python -m baseline backend/baseline/example.json
 ```
 
 The three distinct documents are “Python project”, “Python” and “Project”. Both terms have equal IDF. The weighted job vector has component ratio 1 to 0.25. Its cosines with the two single-term resumes are approximately 0.970143 and 0.242536. With uniform weights both equal 1/√2. These values check the arithmetic.
+
+Milestone 4 implements the §3.1 greedy assignment, §3.4 keyword comparator and §4.4 two-domain ranking comparison. The research report records the actual dataset versions, proxy rules, evaluation denominators and measured outcomes. [Research evaluation](../research/milestone-4.md)

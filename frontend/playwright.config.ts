@@ -3,7 +3,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const directory = mkdtempSync(join(tmpdir(), "hireflow-ui-"));
+const directory = process.env.HIREFLOW_E2E_DIR ??= mkdtempSync(join(tmpdir(), "hireflow-ui-"));
 const database = join(directory, "test.sqlite3");
 export default defineConfig({
   workers: 1,

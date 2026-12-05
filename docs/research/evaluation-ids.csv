@@ -1,0 +1,345 @@
+kind,id,proxy_category,in_deduplicated_run
+job,j0002,Data Science,True
+job,j0003,Data Science,True
+job,j0004,Data Science,True
+job,j0005,Data Science,True
+job,j0006,Data Science,True
+job,j0008,Data Science,True
+job,j0010,Data Science,True
+job,j0011,Data Science,True
+job,j0012,Data Science,True
+job,j0015,Data Science,True
+job,j0017,Data Science,True
+job,j0020,Data Science,True
+job,j0024,Data Science,True
+job,j0025,Data Science,True
+job,j0028,Data Science,True
+job,j0029,Data Science,True
+job,j0032,Data Science,True
+job,j0037,Data Science,True
+job,j0038,Data Science,True
+job,j0044,Data Science,True
+job,j0047,Data Science,True
+job,j0048,Data Science,True
+job,j0049,Data Science,True
+job,j0051,Data Science,True
+job,j0052,Data Science,True
+job,j0057,Data Science,True
+job,j0065,Data Science,True
+job,j0066,Data Science,True
+job,j0076,Data Science,True
+job,j0077,Data Science,True
+job,j0080,Data Science,True
+job,j0081,Hadoop,True
+job,j0083,Data Science,True
+job,j0088,Data Science,True
+job,j0102,Data Science,True
+job,j0106,Data Science,True
+job,j0111,Data Science,True
+job,j0112,Data Science,True
+job,j0117,Data Science,True
+job,j0120,Hadoop,True
+job,j0127,Data Science,True
+job,j0130,Data Science,True
+job,j0132,Data Science,True
+job,j0134,Hadoop,True
+job,j0141,Data Science,True
+job,j0143,Data Science,True
+job,j0145,Data Science,True
+job,j0147,Hadoop,True
+job,j0154,Data Science,True
+job,j0155,Data Science,True
+job,j0160,Data Science,True
+job,j0163,Hadoop,True
+job,j0165,Data Science,True
+job,j0167,Data Science,True
+job,j0178,Data Science,True
+job,j0188,Data Science,True
+job,j0190,Data Science,True
+job,j0195,Data Science,True
+job,j0197,Hadoop,True
+job,j0204,Data Science,True
+job,j0219,Data Science,True
+job,j0220,Data Science,True
+job,j0221,Data Science,True
+job,j0224,Data Science,True
+job,j0229,Data Science,True
+job,j0230,Data Science,True
+job,j0232,Data Science,True
+job,j0236,Data Science,True
+job,j0238,Data Science,True
+job,j0239,Data Science,True
+job,j0240,Data Science,True
+job,j0241,Data Science,True
+job,j0244,Data Science,True
+job,j0245,Data Science,True
+job,j0246,Data Science,True
+job,j0247,Data Science,True
+job,j0248,Data Science,True
+job,j0251,Data Science,True
+job,j0259,Data Science,True
+job,j0260,Data Science,True
+job,j0261,Data Science,True
+job,j0265,Data Science,True
+job,j0266,Data Science,True
+job,j0268,Data Science,True
+job,j0270,Data Science,True
+job,j0271,Data Science,True
+job,j0272,Data Science,True
+job,j0273,Data Science,True
+job,j0274,Data Science,True
+job,j0275,Data Science,True
+job,j0280,Data Science,True
+job,j0282,Data Science,True
+job,j0283,Data Science,True
+job,j0284,Data Science,True
+job,j0286,Data Science,True
+job,j0287,Data Science,True
+job,j0288,Data Science,True
+job,j0289,Data Science,True
+job,j0291,Data Science,True
+job,j0292,Data Science,True
+job,j0293,Data Science,True
+job,j0294,Data Science,True
+job,j0295,Data Science,True
+job,j0298,Data Science,True
+job,j0299,Data Science,True
+job,j0300,Data Science,True
+job,j0301,Data Science,True
+job,j0302,Data Science,True
+job,j0305,Data Science,True
+job,j0307,Data Science,True
+job,j0308,Data Science,True
+job,j0309,Data Science,True
+job,j0311,Data Science,True
+job,j0312,Data Science,True
+job,j0314,Data Science,True
+job,j0318,Data Science,True
+job,j0319,Data Science,True
+job,j0320,Data Science,True
+job,j0321,Data Science,True
+job,j0325,Data Science,True
+job,j0327,Data Science,True
+job,j0328,Data Science,True
+job,j0329,Data Science,True
+job,j0330,Data Science,True
+job,j0333,Data Science,True
+job,j0338,Data Science,True
+job,j0340,Data Science,True
+job,j0341,Data Science,True
+job,j0342,Data Science,True
+job,j0343,Data Science,True
+job,j0345,Data Science,True
+job,j0349,Data Science,True
+job,j0358,Data Science,True
+job,j0360,Data Science,True
+job,j0363,Data Science,True
+job,j0364,Data Science,True
+job,j0365,Data Science,True
+job,j0367,Data Science,True
+job,j0368,Data Science,True
+job,j0370,Data Science,True
+job,j0371,Data Science,True
+job,j0380,Data Science,True
+job,j0388,Data Science,True
+job,j0400,Data Science,True
+job,j0401,Data Science,True
+job,j0402,Data Science,True
+job,j0403,Data Science,True
+job,j0404,Data Science,True
+job,j0405,Data Science,True
+job,j0406,Data Science,True
+job,j0407,Data Science,True
+job,j0408,Data Science,True
+job,j0409,Data Science,True
+job,j0410,Data Science,True
+job,j0411,Data Science,True
+job,j0412,Data Science,True
+job,j0414,Data Science,True
+job,j0416,Data Science,True
+job,j0422,Data Science,True
+job,j0425,Data Science,True
+job,j0426,Data Science,True
+job,j0427,Data Science,True
+job,j0430,Data Science,True
+job,j0431,Data Science,True
+job,j0432,Data Science,True
+job,j0433,Data Science,True
+job,j0434,Data Science,True
+job,j0435,Data Science,True
+job,j0436,Data Science,True
+job,j0440,Data Science,True
+job,j0442,Data Science,True
+job,j0443,Data Science,True
+job,j0445,Data Science,True
+job,j0446,Data Science,True
+job,j0448,Data Science,True
+job,j0451,Data Science,True
+job,j0452,Data Science,True
+job,j0453,Data Science,True
+job,j0454,Data Science,True
+job,j0456,Data Science,True
+job,j0458,Data Science,True
+job,j0463,Data Science,True
+job,j0465,Data Science,True
+job,j0467,Data Science,True
+job,j0468,Data Science,True
+job,j0469,Data Science,True
+job,j0470,Data Science,True
+job,j0473,Data Science,True
+job,j0474,Data Science,True
+job,j0475,Data Science,True
+job,j0481,Data Science,True
+job,j0482,Data Science,True
+job,j0485,Data Science,True
+job,j0486,Data Science,True
+job,j0493,Data Science,True
+job,j0494,Data Science,True
+job,j0495,Data Science,True
+job,j0496,Data Science,True
+job,j0497,Data Science,True
+job,j0498,Data Science,True
+job,j0502,Data Science,True
+job,j0505,Data Science,True
+job,j0507,Data Science,True
+job,j0509,Data Science,True
+job,j0512,Data Science,True
+job,j0513,Data Science,True
+job,j0516,Data Science,True
+job,j0519,Data Science,True
+job,j0520,Data Science,True
+job,j0523,Data Science,True
+job,j0526,Data Science,True
+job,j0528,Data Science,True
+job,j0535,Data Science,True
+job,j0537,Data Science,True
+job,j0538,Data Science,True
+job,j0539,Data Science,True
+job,j0549,Data Science,True
+job,j0551,Data Science,True
+job,j0560,Data Science,True
+job,j0586,Data Science,True
+job,j0587,Data Science,True
+job,j0588,Data Science,True
+job,j0589,Data Science,True
+job,j0590,Data Science,True
+job,j0591,Data Science,True
+job,j0597,Data Science,True
+job,j0598,Data Science,True
+job,j0599,Data Science,True
+job,j0600,Data Science,True
+job,j0603,Data Science,True
+job,j0604,Data Science,True
+job,j0605,Data Science,True
+job,j0606,Data Science,True
+job,j0608,Data Science,True
+job,j0609,Data Science,True
+job,j0610,Data Science,True
+job,j0611,Data Science,True
+job,j0612,Hadoop,True
+job,j0613,Data Science,True
+job,j0614,Data Science,True
+job,j0615,Data Science,True
+job,j0618,Data Science,True
+job,j0620,Data Science,True
+job,j0622,Data Science,True
+job,j0623,Data Science,True
+job,j0628,Data Science,True
+job,j0630,Data Science,True
+job,j0631,Hadoop,True
+job,j0632,Data Science,True
+job,j0633,Data Science,True
+job,j0645,Data Science,True
+job,j0646,Data Science,True
+job,j0649,Data Science,True
+job,j0650,Data Science,True
+job,j0652,Data Science,True
+job,j0653,Data Science,True
+job,j0654,Data Science,True
+job,j0655,Data Science,True
+job,j0656,Data Science,True
+job,j0657,Data Science,True
+job,j0658,Data Science,True
+job,j0659,Data Science,True
+resume,r0001,Data Science,True
+resume,r0002,Data Science,True
+resume,r0003,Data Science,True
+resume,r0004,Data Science,True
+resume,r0005,Data Science,True
+resume,r0006,Data Science,True
+resume,r0007,Data Science,True
+resume,r0008,Data Science,True
+resume,r0009,Data Science,True
+resume,r0010,Data Science,True
+resume,r0011,Data Science,False
+resume,r0012,Data Science,False
+resume,r0013,Data Science,False
+resume,r0014,Data Science,False
+resume,r0015,Data Science,False
+resume,r0016,Data Science,False
+resume,r0017,Data Science,False
+resume,r0018,Data Science,False
+resume,r0019,Data Science,False
+resume,r0020,Data Science,False
+resume,r0021,Data Science,False
+resume,r0022,Data Science,False
+resume,r0023,Data Science,False
+resume,r0024,Data Science,False
+resume,r0025,Data Science,False
+resume,r0026,Data Science,False
+resume,r0027,Data Science,False
+resume,r0028,Data Science,False
+resume,r0029,Data Science,False
+resume,r0030,Data Science,False
+resume,r0031,Data Science,False
+resume,r0032,Data Science,False
+resume,r0033,Data Science,False
+resume,r0034,Data Science,False
+resume,r0035,Data Science,False
+resume,r0036,Data Science,False
+resume,r0037,Data Science,False
+resume,r0038,Data Science,False
+resume,r0039,Data Science,False
+resume,r0040,Data Science,False
+resume,r0743,Hadoop,True
+resume,r0744,Hadoop,True
+resume,r0745,Hadoop,True
+resume,r0746,Hadoop,True
+resume,r0747,Hadoop,True
+resume,r0748,Hadoop,True
+resume,r0749,Hadoop,True
+resume,r0750,Hadoop,False
+resume,r0751,Hadoop,False
+resume,r0752,Hadoop,False
+resume,r0753,Hadoop,False
+resume,r0754,Hadoop,False
+resume,r0755,Hadoop,False
+resume,r0756,Hadoop,False
+resume,r0757,Hadoop,False
+resume,r0758,Hadoop,False
+resume,r0759,Hadoop,False
+resume,r0760,Hadoop,False
+resume,r0761,Hadoop,False
+resume,r0762,Hadoop,False
+resume,r0763,Hadoop,False
+resume,r0764,Hadoop,False
+resume,r0765,Hadoop,False
+resume,r0766,Hadoop,False
+resume,r0767,Hadoop,False
+resume,r0768,Hadoop,False
+resume,r0769,Hadoop,False
+resume,r0770,Hadoop,False
+resume,r0771,Hadoop,False
+resume,r0772,Hadoop,False
+resume,r0773,Hadoop,False
+resume,r0774,Hadoop,False
+resume,r0775,Hadoop,False
+resume,r0776,Hadoop,False
+resume,r0777,Hadoop,False
+resume,r0778,Hadoop,False
+resume,r0779,Hadoop,False
+resume,r0780,Hadoop,False
+resume,r0781,Hadoop,False
+resume,r0782,Hadoop,False
+resume,r0783,Hadoop,False
+resume,r0784,Hadoop,False

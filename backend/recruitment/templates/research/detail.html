@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p><a href="{% url 'research-history' %}">Research experiments</a></p><h1>{{ report.dataset.name }} · {{ report.dataset.version }}</h1>
+<p>{{ report.dataset.label_basis }}. {{ report.dataset.limitations }}</p>
+<p>{{ report.jobs }} queries · {{ report.documents }} documents · K = {{ report.k }} · {{ report.protocol }}</p>
+<p><a href="{% url 'research-export' report.id 'csv' %}">Export rankings (CSV)</a> · <a href="{% url 'research-export' report.id 'json' %}">Export complete report (JSON)</a></p>
+<table><caption>Macro ranking metrics</caption><thead><tr><th>Method</th><th>Status</th><th>Precision@K</th><th>Recall@K</th><th>nDCG@K</th><th>MRR</th><th>Scoring seconds</th></tr></thead><tbody>
+{% for name,m in report.methods.items %}<tr><td><a href="?method={{ name }}">{{ name }}</a></td><td>{{ m.status }} {{ m.error }}</td><td>{{ m.macro.precision|floatformat:4 }}</td><td>{{ m.macro.recall|floatformat:4 }}</td><td>{{ m.macro.ndcg|floatformat:4 }}</td><td>{{ m.macro.mrr|floatformat:4 }}</td><td>{{ m.seconds|floatformat:3 }}</td></tr>{% endfor %}</tbody></table>
+<h2>Per-job results · {{ method }}</h2><table><thead><tr><th>Job ID</th><th>Category</th><th>Precision@K</th><th>Recall@K</th><th>nDCG@K</th><th>MRR</th></tr></thead><tbody>{% for q in page %}<tr><td>{{ q.job }}</td><td>{{ q.category }}</td><td>{{ q.metrics.precision|floatformat:4 }}</td><td>{{ q.metrics.recall|floatformat:4|default:"—" }}</td><td>{{ q.metrics.ndcg|floatformat:4|default:"—" }}</td><td>{{ q.metrics.mrr|floatformat:4|default:"—" }}</td></tr>{% endfor %}</tbody></table>
+{% if page.has_previous %}<a href="?method={{ method }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="?method={{ method }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+{% endblock %}

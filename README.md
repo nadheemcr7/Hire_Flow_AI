@@ -54,7 +54,7 @@ Open **Matching**, select a published vacancy with applications and choose **Run
 
 ## Next milestone
 
-Milestone 4 will implement greedy one-to-one assignment and compare keyword overlap, weighted TF-IDF and the reference Sentence Transformer on versioned evaluation data.
+Milestone 4 delivered independent keyword, TF-IDF and MiniLM comparisons, greedy assignment, an administrator research dashboard and a human annotation workflow. Milestone 5 will verify the integrated Phase 1 release and benchmark end-to-end screening. [Research results and reproduction commands](docs/research/milestone-4.md)
 
 ## Resume processing
 
